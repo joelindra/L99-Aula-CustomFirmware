@@ -1,54 +1,42 @@
-[← Katalog tema](../README.md) · [Frostline](../l99-frostline/README.md)
+[← All themes](../README.md) · [Frostline](../l99-frostline/README.md)
 
 # Blackhat · AULA L99
 
-Tema pixel art 2.5D untuk layar **320 × 480** AULA L99. Ikon hijau fosfor, topi dan masker tanpa teks, panel audio lipat, serta animasi kota malam saat panel terlipat. Dibangun di atas tata letak Frostline R2 LAB.
+Blackhat pairs neon green icons with violet shadows and amber controls on the L99's **320 × 480** display. The lower-right corner of the home screen shows a [hat and mask](previews/Logo.png) with no caption. The Anonre wordmark appears when you fold the panel.
 
-**[Pratinjau interaktif](index.html)** · [Panduan build](docs/BUILD.md) · [Laporan verifikasi](docs/verification.json) · [English](docs/EN.md)
+[Preview controls](docs/EN.md) · [Build guide](docs/BUILD.md) · [Verification report](docs/verification.json) · [Package notes](docs/READ-FIRST.md)
 
-| English | 简体中文 | Animasi layar penuh |
+| English | Simplified Chinese | Full screen |
 | :---: | :---: | :---: |
-| ![Transisi panel dalam bahasa Inggris](previews/Panel-EN.gif) | ![Transisi panel dalam bahasa Mandarin sederhana](previews/Panel-ZH.gif) | ![Animasi Blackhat di depan laptop dengan latar kota malam](previews/Blackhat.gif) |
+| ![English audio panel](previews/Panel-EN.gif) | ![Simplified Chinese audio panel](previews/Panel-ZH.gif) | ![Animated city skyline and laptop](previews/Blackhat.gif) |
 
-> **Status LAB** · Blackhat telah diuji secara offline. Pengujian fisik yang berhasil sebelumnya berlaku untuk Frostline R2 biru es. Blackhat belum diuji di keyboard fisik. Repositori ini tidak menyertakan ZIP firmware AULA atau EXE updater.
+**Test status** — Blackhat has passed offline checks. It has not been tested on a physical keyboard. The earlier hardware test used the blue Frostline R2 display package.
 
-## Coba tanpa keyboard
+## Try Blackhat
 
-1. Unduh dan ekstrak seluruh koleksi, atau klon repositori.
-2. Buka `l99-blackhat/index.html` di browser. Pertahankan folder `previews/` serta `shared/` di lokasi aslinya. GitHub menampilkan kode saat tautan HTML dibuka dari halaman repositori.
-3. Pilih **English** atau **简体中文**. Ketuk ikon stopwatch amber, pilih **5 s**, lalu ketuk ikon rumah.
-4. Ketuk panah tengah di atas tombol volume. Setelah lima detik, adegan kota memenuhi layar. Ketuk sekali untuk kembali, lalu ketuk banner Anonre untuk membuka panel.
+1. Download and extract the entire repository or clone it locally.
+2. Open `l99-blackhat/index.html` in your browser. Keep the adjacent `previews/` directory and the repository's `shared/` folder in place.
+3. Select **English** or **Simplified Chinese**. Tap the amber stopwatch, select **5 s**, then tap the home icon.
+4. Tap the center arrow above the audio controls. After five seconds, the city scene fills the screen. Tap once to return, then tap the Anonre banner to expand the panel.
 
-Pratinjau berjalan secara lokal tanpa Python, server, driver atau akses USB. Jam dan baterai menggunakan contoh. Tombol audio dan alarm dalam simulasi tidak mengirim perintah ke perangkat.
+The preview uses local images, a sample clock and a sample battery level. It does not use USB or send volume or alarm commands.
 
-## Kontrol dan tampilan
+## Display controls
 
-| Bagian | Perilaku |
+| Screen | Behavior |
 | --- | --- |
-| [Beranda](previews/Home-EN.png) | Sepuluh pintasan dan logo topi bermasker di kanan bawah. Empat tombol bawah menggunakan pemetaan audio dan alarm R2. |
-| [Panel terlipat](previews/Folded-ZH.png) | Panah atas dan banner Anonre membuka panel. Transisi lipat dan buka masing-masing memakai delapan frame. |
-| [Timer](previews/Timer.png) | Jeda awal 10 detik. Pilihan 5, 10, 15, 30, 60, 120, atau 300 detik. Stopwatch dicoret mematikan timer. |
-| [Pengaturan Inggris](previews/Menu-EN.png) · [Mandarin](previews/Menu-ZH.png) | Dua bahasa bawaan V2.3 dengan simbol bersama pada kontrol tambahan. |
-| [Pembuka](previews/Boot.gif) · [Bola dunia](previews/Globe.gif) | Animasi internal 76 dan 50 frame. Adegan kota memakai 32 frame dengan interval 100 ms. |
+| [Home](previews/Home-EN.png) | Ten shortcuts and four controls for volume down, mute, volume up and alarm retain the R2 mappings. |
+| [Folded panel](previews/Folded-ZH.png) | Tap the up arrow or the Anonre banner to expand the panel. Folding and expanding each take eight frames. |
+| [Timer](previews/Timer.png) | Choose 5, 10, 15, 30, 60, 120 or 300 seconds. The default is 10 seconds. The crossed-out stopwatch turns the timer off. |
+| [Settings in English](previews/Menu-EN.png) · [Settings in Chinese](previews/Menu-ZH.png) | The menu follows the two built-in V2.3 language options. The extra controls use shared symbols. |
+| [Startup](previews/Boot.gif) · [Globe](previews/Globe.gif) | The startup sequence has 76 frames and the globe has 50. The city animation has 32 frames at 100 ms each. |
 
-**Batasan timer** — Waktu dihitung sejak panel dilipat. Ketikan fisik tidak memulai ulang hitungan. Pilihan waktu dan posisi panel belum dijamin bertahan setelah daya terputus. Adegan kota tersemat dalam tema dan terpisah dari GIF yang diunggah lewat driver.
+The timer starts when the panel folds. Physical typing does not reset it. The delay and panel position may reset after a power cycle. The city animation is independent of GIFs uploaded through the driver.
 
-## Untuk pengembang
+## Development
 
-Kode sumber ada di [src](src/). Pemeriksaan berikut dapat dijalankan tanpa firmware, menggunakan Python 3.12 dan dependensi di [requirements.txt](../requirements.txt). Contoh ini menggunakan PowerShell dari akar proyek.
+The [generator](src/build_blackhat.py) builds R2 pages directly from the [original V2.3 ZIP](../inputs/README.md). No earlier Frostline package is required. Follow the [build guide](docs/BUILD.md) to run unit tests, preview tests and package verification.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -B -m unittest discover -s l99-blackhat/tests -v
-```
+**Hardware warning** — The generator never runs the updater. Running the unsigned EXE can erase settings or leave the display unusable. Recovery has not been tested. Read the [package notes](docs/READ-FIRST.md) before considering a hardware test.
 
-Untuk membuat paket layar, siapkan [ZIP AULA V2.3 yang cocok](../inputs/README.md) milik sendiri. Generator menyusun halaman R2 dari kode sumber. Folder Frostline lain, paket R1, dan EXE R2 tidak diperlukan. Lihat [panduan build dan pengujian browser](docs/BUILD.md).
-
-**Risiko perangkat** — Generator tidak menjalankan updater. Menjalankan EXE hasil build dapat menulis ulang memori layar, menghapus data, atau membuat layar tidak berfungsi. EXE modifikasi tidak ditandatangani dan pemulihan belum diuji. Baca [catatan paket](docs/BACA-DULU.md) sebelum mempertimbangkan pengujian fisik.
-
-## Berkontribusi
-
-Sertakan langkah reproduksi, bahasa yang dipilih, dan hasil yang diharapkan. Untuk perubahan visual, lampirkan pratinjau Inggris dan Mandarin. Periksa [daftar pengecualian Git](../.gitignore) dan hindari mengunggah firmware, log USB, nomor seri, atau konfigurasi pribadi.
-
-Proyek komunitas independen. Merek AULA dan materi pihak ketiga tetap menjadi milik pemegang hak masing-masing. Repositori ini belum menetapkan lisensi distribusi ulang.
+For visual changes, include both language previews and follow the [contributing guide](../CONTRIBUTING.md).

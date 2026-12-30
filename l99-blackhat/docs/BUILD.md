@@ -1,8 +1,10 @@
-# Build dan verifikasi Blackhat
+# Build and verify Blackhat
 
-Contoh dijalankan di PowerShell dari akar proyek. Lingkungan acuan menggunakan Windows, Python 3.12.10, NumPy 2.5.3, dan Pillow 12.3.0. Semua proses di halaman ini berjalan tanpa koneksi ke L99.
+[← Blackhat](../README.md) · [Required input](../../inputs/README.md) · [Package notes](READ-FIRST.md)
 
-## 1. Uji tanpa firmware
+Run the PowerShell examples from the repository root. The reference environment used Windows, Python 3.12.10, NumPy 2.5.3 and Pillow 12.3.0. These scripts do not connect to the keyboard or launch an updater.
+
+## 1. Test without firmware
 
 ```powershell
 python -m venv .venv
@@ -10,9 +12,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m unittest discover -s l99-blackhat/tests -v
 ```
 
-Lima pengujian mencakup penolakan ZIP yang salah, logo pada kedua bahasa, area sentuh timer, proses tulis dan baca 216 frame, serta kecocokan gambar simulasi dengan hasil render.
+Five tests cover unexpected archives, the home logo in both languages, timer touch areas, encoding and decoding all 216 frames, and consistency between the renderer and the browser images.
 
-Untuk menjalankan [uji browser](../../shared/browser_smoke.py), pasang Playwright dan Chromium secara terpisah. Langkah instalasi mengunduh dependensi. Simulasi menggunakan berkas lokal.
+For the [browser test](../../shared/browser_smoke.py), install Playwright and Chromium separately. Installation downloads the dependencies. The preview then runs locally.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-browser.txt
@@ -20,18 +22,18 @@ Untuk menjalankan [uji browser](../../shared/browser_smoke.py), pasang Playwrigh
 .\.venv\Scripts\python.exe -B shared/browser_smoke.py
 ```
 
-Pengujian membuka katalog dan kedua tema di Chromium tanpa jendela. Alurnya mencakup pergantian bahasa, delapan pilihan timer, jeda lima detik, satu ketukan untuk kembali, dan ukuran layar 320–1130 piksel.
+This test opens the gallery and both themes in headless Chromium. It checks language switching, all eight timer options, a five-second countdown, tap-to-return behavior and layouts from 320 to 1130 pixels wide.
 
-## 2. Buat paket secara lokal
+## 2. Build the local package
 
-Siapkan [ZIP sumber](../../inputs/README.md). Perintah pertama akan mengganti pratinjau di `l99-blackhat/previews/`, ZIP lokal dan laporan di `l99-blackhat/build/`. Simpan perubahan desain yang ingin dipertahankan sebelum membuat ulang paket.
+Place the [original V2.3 archive](../../inputs/README.md) in `inputs/`. The first command regenerates the files in `l99-blackhat/previews/` and replaces the local ZIP and verification report in `l99-blackhat/build/`. Save any manual changes you want to keep first.
 
 ```powershell
 .\.venv\Scripts\python.exe -B l99-blackhat/src/build_blackhat.py
 .\.venv\Scripts\python.exe -B l99-blackhat/src/build_blackhat.py --check
 ```
 
-Jika ZIP berada di tempat lain, berikan lokasi yang sama pada kedua perintah.
+If the source ZIP is stored elsewhere, pass the same path to both commands.
 
 ```powershell
 $source = '..\L99-Keyboard-Reset-Firmware-Update-V2.3.zip'
@@ -39,31 +41,32 @@ $source = '..\L99-Keyboard-Reset-Firmware-Update-V2.3.zip'
 .\.venv\Scripts\python.exe -B l99-blackhat/src/build_blackhat.py --source $source --check
 ```
 
-## 3. Baca hasil
+## 3. Interpret the results
 
-| Berkas lokal | Fungsi |
+| File | Purpose |
 | --- | --- |
-| `l99-blackhat/build/Frostline-L99-Blackhat-R2-LAB.zip` | EXE layar, hash EXE dan catatan paket. Hanya untuk penggunaan lokal. |
-| `l99-blackhat/build/verification.json` | Laporan build terbaru, termasuk hash tabel halaman dan perintah sentuh R2. |
-| [l99-blackhat/docs/verification.json](verification.json) | Acuan historis Blackhat. Kolom `reference_sha256` merujuk EXE R2 yang digunakan generator terdahulu. |
-| [previews](../previews/) | Gambar dan animasi yang dibaca kembali dari data hasil build. |
+| `l99-blackhat/build/Frostline-L99-Blackhat-R2-LAB.zip` | Local display EXE, its SHA-256 digest and the English `READ-FIRST.txt` guide. |
+| `l99-blackhat/build/verification.json` | Latest build results and the digest of the R2 page and touch records. |
+| [Reference report](verification.json) | Original and English package digests. The historical `reference_sha256` field identifies the R2 EXE used by the earlier generator. |
+| [Previews](../previews/) | Images and animations decoded from the generated display data. |
 
-Generator mandiri menyusun ulang data halaman R2 dari [panel_build.py](../src/panel_build.py). Hash tabel dan perintah sentuh diperiksa terhadap acuan R2. Pemeriksa menguji empat blok, 35 halaman, 357 aset per bahasa per blok, semua frame, dan CRC. Proses juga membandingkan area di luar data layar dengan EXE asli.
+The generator reconstructs R2 pages using [panel_build.py](../src/panel_build.py) and compares the page and touch records with the R2 reference. Verification covers four display banks, 35 pages, 357 assets per language per bank, all animation frames and CRC values. The verifier also compares everything outside the display banks against the original EXE.
 
-| Hasil acuan | SHA-256 |
+| Reference | SHA-256 |
 | --- | --- |
-| ZIP Blackhat | `cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93` |
-| EXE Blackhat | `221a7c5ddb4473cc46995b46cfd55553ff2ff45bdb697e6c53f126811fcc57ef` |
+| ZIP with English guide | `6963c41a6fe218914d2a5804fb5988dfa8f5d24b118f87922e0ab946a16b5f9b` |
+| Original ZIP | `cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93` |
+| Display EXE in both archives | `221a7c5ddb4473cc46995b46cfd55553ff2ff45bdb697e6c53f126811fcc57ef` |
 
-`MATCH` menunjukkan berkas identik dengan acuan. `DIFFERENT` menunjukkan perubahan. Opsi `--check` membaca ZIP yang sudah ada, memeriksa laporan lokal jika ada, dan gagal bila EXE berbeda dari acuan. Setelah perubahan desain yang disengaja, nilai EXE akan berbeda. Jangan menimpa acuan historis untuk menghilangkan peringatan. Perbedaan ZIP saja bisa berasal dari pengemasan. Hasil uji data tidak menjamin keberhasilan pada perangkat.
+A ZIP marked `MATCH` matches one of the two reference archives. Both contain the same executable. The English guide changes the ZIP digest. A `DIFFERENT` result means the file differs from the listed references.
 
-## 4. Masalah umum
+The `--check` option reads the existing ZIP, compares the local report if present, and fails if the EXE differs from the reference. An intentional design change produces a different EXE. Keep the original reference for comparison. Offline checks do not establish hardware compatibility.
 
-| Gejala | Tindakan |
+## Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| Pratinjau kosong | Buka `l99-blackhat/index.html` setelah mengekstrak seluruh proyek. Pertahankan nama berkas dan huruf besar-kecil di `l99-blackhat/previews/`. |
-| `Unexpected source ZIP` | Bandingkan hash ZIP dengan [daftar input](../../inputs/README.md). Jangan mengganti hash di kode. |
-| `Missing ...zip` | Periksa argumen `--source`. Untuk `--check`, buat paket lokal lebih dahulu. |
-| `Animation overflow` atau `Timer overflow` | Kurangi detail grafis dan jumlah perubahan warna per baris. Jaga batas memori yang diperiksa generator. |
-
-[Kembali ke README](../README.md)
+| Blank preview | Extract the entire project and open `l99-blackhat/index.html`. Check filename capitalization in `l99-blackhat/previews/`. |
+| `Unexpected source ZIP` | Compare the source archive with the [expected digest](../../inputs/README.md). Keep the reference digest in the code unchanged. |
+| `Missing ...zip` | Check the `--source` path. Build the local package before running `--check`. |
+| `Animation overflow` or `Timer overflow` | Reduce the image detail or the number of color changes per row. Keep the generator's memory bounds intact. |

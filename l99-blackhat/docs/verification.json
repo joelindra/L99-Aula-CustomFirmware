@@ -71,5 +71,6 @@
       "crc32": "2a57993f"
     }
   ],
-  "zip_sha256": "cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93"
+  "zip_sha256": "cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93",
+  "english_zip_sha256": "6963c41a6fe218914d2a5804fb5988dfa8f5d24b118f87922e0ab946a16b5f9b"
 }

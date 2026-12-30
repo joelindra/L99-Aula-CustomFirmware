@@ -305,10 +305,10 @@ if __name__ == "__main__":
         "EXE differs from tested Frostline R2. Check inputs, fonts and dependencies.",
     )
     validate(out, report, True)
-    (BUILD / "pemeriksaan.json").write_text(
+    (BUILD / "verification.json").write_text(
         json.dumps(report, indent=2), encoding="utf8"
     )
-    guide = ROOT / "docs" / "BACA-DULU.md"
+    guide = ROOT / "docs" / "READ-FIRST.md"
     require(guide.is_file(), "Missing package guide")
     # Reproduce the original ZIP metadata and normalize the guide across checkouts.
     target = BUILD / (TITLE + ".zip")
@@ -316,7 +316,7 @@ if __name__ == "__main__":
     with zipfile.ZipFile(tmp, "w") as z:
         for name, payload, second, attrs in [
             (
-                "BACA-DULU.txt",
+                "READ-FIRST.txt",
                 guide.read_text(encoding="utf8").rstrip("\n").encode() + b"\r\n",
                 34,
                 0o100666 << 16,

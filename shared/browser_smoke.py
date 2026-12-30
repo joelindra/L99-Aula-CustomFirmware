@@ -30,6 +30,10 @@ def test_theme(page, slug):
         )
 
     view("home")
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator("a.back")).to_contain_text("All themes")
+    expect(page.locator("#toggle")).to_have_text("Fold")
+    expect(page.locator("#status")).to_have_text("Home / EN / 10 seconds")
     check_layout(page)
     if page.locator("[data-lang]").count():
         hit(44, 107)
@@ -48,11 +52,13 @@ def test_theme(page, slug):
         expect(page.locator(f'[data-sec="{seconds}"]')).to_have_attribute(
             "aria-pressed", "true"
         )
+    expect(page.locator("#status")).to_have_text("Timer / EN / 300 seconds")
     hit(220, 150)
     hit(160, 445)
     view("home")
     hit(161, 366)
     view("folded")
+    expect(page.locator("#toggle")).to_have_text("Expand")
     view("scene", 6900)
     hit(100, 270)
     view("folded")
@@ -75,6 +81,8 @@ def main():
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.on("requestfailed", lambda request: errors.append(request.url))
         page.goto((ROOT / "index.html").as_uri())
+        expect(page.locator("html")).to_have_attribute("lang", "en")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Theme gallery")
         check_layout(page)
         themes = sorted(p.name for p in ROOT.glob("l99-*") if p.is_dir())
         assert len(themes) == page.locator("a.card").count() > 0

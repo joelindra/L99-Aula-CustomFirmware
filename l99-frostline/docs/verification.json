@@ -55,5 +55,6 @@
     "725dac26"
   ],
   "exe_sha256": "fcbb47abe8ec3ba72cf5ae4f7271e3a354f781dad6c9d57a5e995b91cc924716",
-  "zip_sha256": "fe50a6e722d63e2ceba66c9bda251379c865b8630655737c10316cde745c8dec"
+  "zip_sha256": "fe50a6e722d63e2ceba66c9bda251379c865b8630655737c10316cde745c8dec",
+  "english_zip_sha256": "8ea2c89fa3ff9921c3b03ab9cd6f5ed0d666b215c107f77f6ec1e3da70d2a635"
 }

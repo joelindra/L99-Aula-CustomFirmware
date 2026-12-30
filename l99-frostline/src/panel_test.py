@@ -240,11 +240,11 @@ def render(d, seq, settings):
     opened = paste(seq[3][0])
     im = opened
     icon(560, 16, 383)
-    opened.save(c.BUILD / "Terbuka.png")
+    opened.save(c.BUILD / "Home-EN.png")
     im = Image.new("RGB", (320, 480), "#060f26")
     im.paste(opened.crop((0, 0, 320, 352)))
     folded = [paste(f) for f in seq[5]]
-    folded[3].save(c.BUILD / "Terlipat.png")
+    folded[3].save(c.BUILD / "Folded-EN.png")
     anim = [opened] + [paste(f) for f in seq[4]] + folded + [paste(f) for f in seq[6]]
     anim[0].save(
         c.BUILD / "Panel.gif",
@@ -273,7 +273,7 @@ def render(d, seq, settings):
         lake.paste(frame, (0, 480 * idx))
     lake.save(c.BUILD / "Lake.png")
     lake_frames[0].save(
-        c.BUILD / "Danau.gif",
+        c.BUILD / "Lake.gif",
         save_all=True,
         append_images=lake_frames[1:],
         duration=100,

@@ -1,35 +1,30 @@
-# AULA L99 Themes
+# Preview quick start
 
-[Bahasa Indonesia](../README.md) · [Contributing](../CONTRIBUTING.md) · [Local inputs](../inputs/README.md)
+[← Theme gallery](../README.md) · [Blackhat](../l99-blackhat/) · [Frostline](../l99-frostline/)
 
-Choose a 320 × 480 pixel art theme. Each folder includes its own source code, previews, documentation and verification status.
+Open the repository's top-level `index.html` in a browser after extracting the complete project. Keep the `shared/` and theme folders together. The preview reads local images and runs without a keyboard or network connection.
 
-| [Blackhat](../l99-blackhat/) | [Frostline](../l99-frostline/) |
-| :---: | :---: |
-| [![Neon panel](../l99-blackhat/previews/Panel-EN.gif)](../l99-blackhat/docs/EN.md) | [![Ice-blue panel](../l99-frostline/previews/Panel.gif)](../l99-frostline/README.md) |
-| English and Simplified Chinese | Primarily English |
-| Night city · Offline checks only | Alpine lake · Main flow tested on one L99 |
+## Try the controls
 
-## Preview locally
+| Action | Blackhat | Frostline |
+| --- | --- | --- |
+| Change the delay | Tap the amber stopwatch | Tap **TIMER** |
+| Turn the timer off | Tap the crossed-out stopwatch | Tap **Off** |
+| Return from the timer | Tap the home icon | Tap **Back to home** |
+| Fold the panel | Tap the center arrow | Tap the center arrow |
+| Wake the screen | Tap the city scene | Tap the lake scene |
+| Expand the panel | Tap the arrow or Anonre banner | Tap the arrow or Anonre banner |
 
-Download and extract the complete repository. Open the top-level `index.html` in your browser. Pick a theme, select **Timer**, choose **5 s**, return home and press **Lipat** to fold the panel. Tap the animation to return. Select **Semua tema** to browse the other themes.
+You can also use the buttons next to the simulated keyboard screen. **Animation** opens the full-screen scene immediately. **All themes** returns to the gallery.
 
-The preview does not need firmware, USB access, a server or Python. The timer starts when you fold the panel. Physical typing does not reset it.
+## What the preview simulates
 
-## Building
+Both themes offer Off and delays of 5, 10, 15, 30, 60, 120 and 300 seconds. The default is 10 seconds. Selecting **Fold** starts the countdown once the panel finishes moving. Tapping the scene starts a fresh countdown on the folded screen.
 
-Blackhat uses one matching AULA V2.3 ZIP. Frostline also requires the R1 theme archive and Segoe UI Semibold on Windows. See the [input checksums](../inputs/README.md). Run these commands from the repository root with Python 3.12 in an active virtual environment. Only run the pair of commands for your chosen theme.
+In Blackhat, select **English** or **Simplified Chinese** to change the simulated menu graphics. The surrounding controls stay in English. Frostline previews the English interface.
 
-```sh
-python -m pip install -r requirements.txt
+Clock and battery values are examples. The preview does not read keystrokes, set alarms, change the computer's volume, install a theme or write to the keyboard.
 
-# Blackhat
-python l99-blackhat/src/build_blackhat.py
-python l99-blackhat/src/build_blackhat.py --check
+## Troubleshooting
 
-# Frostline
-python l99-frostline/src/panel_build.py
-python l99-frostline/src/panel_test.py
-```
-
-No firmware archive or updater is distributed here. Running a generated unsigned updater could erase settings or leave the display unusable. Recovery is untested. Offline verification does not establish hardware compatibility.
+If the page shows source code, open your local copy in a browser. If the player reports a missing asset, extract the full project again and check that the original folder names and filename capitalization are intact.

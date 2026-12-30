@@ -10,8 +10,8 @@ const langs = all("[data-lang]").map(button => button.dataset.lang);
 const images = {};
 const presets = [0, 5, 10, 15, 30, 60, 120, 300];
 const titles = {
-  home:"Beranda", fold:"Melipat", folded:"Terlipat", expand:"Membuka",
-  timer:"Timer", scene:"Animasi", menu:"Menu", language:"Bahasa"
+  home:"Home", fold:"Folding", folded:"Folded", expand:"Expanding",
+  timer:"Timer", scene:"Animation", menu:"Menu", language:"Language"
 };
 let language = langs[0] || "EN";
 let mode = "home", delay = 10, started = 0, tick = 0;
@@ -24,10 +24,10 @@ function enter(view) {
   started = performance.now();
   canvas.dataset.view = view;
   $("#times").hidden = view !== "timer";
-  $("#toggle").textContent = ["folded","fold","scene"].includes(view) ? "Buka" : "Lipat";
+  $("#toggle").textContent = ["folded","fold","scene"].includes(view) ? "Expand" : "Fold";
   all("[data-mode]").forEach(el => el.setAttribute("aria-pressed", el.dataset.mode === view));
   all("[data-sec]").forEach(el => el.setAttribute("aria-pressed", Number(el.dataset.sec) === delay));
-  $("#status").textContent = [titles[mode], language, delay ? delay+" detik" : "Timer mati"].join("  /  ");
+  $("#status").textContent = [titles[mode], language, delay ? delay+" seconds" : "Timer off"].join("  /  ");
   draw();
 }
 
@@ -127,6 +127,6 @@ Promise.all([...files].map(name => new Promise((ok, fail) => {
   const image = new Image();
   images[name] = image;
   image.onload = ok;
-  image.onerror = () => fail(new Error("Aset tidak ditemukan · "+name));
+  image.onerror = () => fail(new Error("Missing preview asset · "+name));
   image.src = "previews/"+name+".png";
 }))).then(init).catch(err => $("#status").textContent = err.message);

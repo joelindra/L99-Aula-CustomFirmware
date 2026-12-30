@@ -565,7 +565,12 @@ def build(stock):
 def read_archive(path):
     with zipfile.ZipFile(path) as z:
         check(
-            z.namelist() == ["BACA-DULU.txt", TITLE + ".sha256", TITLE + ".exe"],
+            z.namelist() == ["READ-FIRST.txt", TITLE + ".sha256", TITLE + ".exe"]
+            or (
+                z.namelist() == ["BACA-DULU.txt", TITLE + ".sha256", TITLE + ".exe"]
+                and base.sha(path.read_bytes())
+                == "cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93"
+            ),
             "Unexpected ZIP contents",
         )
         check(z.testzip() is None, "ZIP CRC")
@@ -583,9 +588,9 @@ def package(exe):
     with zipfile.ZipFile(tmp, "w") as z:
         for entry, payload in [
             (
-                "BACA-DULU.txt",
+                "READ-FIRST.txt",
                 # The original package used LF internally and one CRLF at the end.
-                (HERE / "docs" / "BACA-DULU.md")
+                (HERE / "docs" / "READ-FIRST.md")
                 .read_text(encoding="utf8")
                 .rstrip("\n")
                 .encode("utf8")
@@ -640,8 +645,11 @@ def main():
         (HERE / "docs" / "verification.json").read_text(encoding="utf8")
     )
     for name in ("zip_sha256", "exe_sha256"):
-        status = "MATCH" if report[name] == reference[name] else "DIFFERENT"
-        print(f"{status} vs archived Blackhat {name}: {report[name]}")
+        expected = {reference[name]}
+        if name == "zip_sha256":
+            expected.add(reference["english_zip_sha256"])
+        status = "MATCH" if report[name] in expected else "DIFFERENT"
+        print(f"{status} vs reference Blackhat {name}: {report[name]}")
     if args.check:
         check(
             report["exe_sha256"] == reference["exe_sha256"],

@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frostline · Pratinjau AULA L99</title>
+<title>Frostline · AULA L99 preview</title>
 <link rel="stylesheet" href="../shared/player.css">
 </head>
-<body data-scene="Lake" data-home="Terbuka">
+<body data-scene="Lake" data-home="Home-EN">
 <main>
-<div class="device"><canvas id="display" width="320" height="480" aria-label="Simulasi panel AULA L99"></canvas></div>
+<div class="device"><canvas id="display" width="320" height="480" aria-label="AULA L99 panel simulator"></canvas></div>
 <section>
-<a class="back" href="../index.html">← Semua tema</a><br>
+<a class="back" href="../index.html">← All themes</a><br>
 <small>AULA L99 &nbsp; / &nbsp; R2 LAB</small>
 <h1>Frostline</h1>
-<p>Ketuk panah tengah untuk melipat panel. Pilih TIMER untuk mengatur jeda animasi. Ketuk animasi danau untuk kembali.</p>
-<nav class="compact" aria-label="Tampilan">
-<button data-mode="home">Beranda</button>
-<button id="toggle">Lipat</button><button data-mode="timer">Timer</button><button data-mode="scene">Animasi</button>
+<p>Tap the center arrow to fold the panel. Use TIMER to set the delay. Tap the animation to return.</p>
+<nav class="compact" aria-label="Preview controls">
+<button data-mode="home">Home</button>
+<button id="toggle">Fold</button><button data-mode="timer">Timer</button><button data-mode="scene">Animation</button>
 </nav>
-<div id="times" aria-label="Pilih waktu dalam detik" hidden></div>
-<output id="status" aria-live="polite">Memuat aset…</output>
-<footer>Simulasi lokal dengan data tampilan dari ZIP Frostline. Jam dan baterai adalah contoh. Tombol audio dan pintasan lain tidak mengendalikan perangkat.</footer>
+<div id="times" aria-label="Choose a delay in seconds" hidden></div>
+<output id="status" aria-live="polite">Loading preview…</output>
+<footer>This preview uses graphics from the Frostline package. Clock and battery values are examples. Audio buttons and shortcuts have no effect on your device.</footer>
 </section>
 </main>
 <script src="../shared/player.js"></script>

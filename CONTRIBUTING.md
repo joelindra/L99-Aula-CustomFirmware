@@ -1,13 +1,13 @@
-# Menambahkan tema AULA L99
+# Contributing to AULA L99 Themes
 
-[← Katalog tema](README.md)
+[← Theme gallery](README.md)
 
-## Struktur
+## Create a theme folder
 
-Setiap tema memiliki folder sendiri di akar repositori agar langsung terlihat di GitHub. Gunakan nama pendek dengan huruf kecil dan tanda hubung, misalnya `l99-aurora`. Folder `shared/` berisi kode pratinjau bersama. Arsip pribadi untuk build berada di `inputs/`.
+Give each theme its own top-level folder so visitors can find it in the GitHub file list. Use a short lowercase name with hyphens, such as `l99-aurora`. The shared browser player lives in `shared/`. Keep private build inputs in `inputs/`.
 
 ```text
-l99-<nama>/
+l99-<name>/
 ├── README.md
 ├── index.html
 ├── previews/
@@ -15,30 +15,30 @@ l99-<nama>/
 └── src/
 ```
 
-## Daftar perubahan
+## Add your theme to the gallery
 
-1. Buat folder tema. Di README, jelaskan tampilan, bahasa, kontrol, batasan dan hasil uji. Sertakan tautan kembali ke `../README.md`.
-2. Siapkan gambar beranda, panel terlipat, timer, dan animasi di `previews/`. Gunakan nama berkas dengan huruf besar-kecil yang sama persis dengan tautannya.
-3. Untuk panel R2, gunakan [halaman Frostline](l99-frostline/index.html) sebagai contoh tema satu bahasa atau [halaman Blackhat](l99-blackhat/index.html) untuk dua bahasa. Arahkan `data-home` dan `data-scene` ke nama PNG tanpa ekstensi.
-4. Tambahkan gambar dan tautan di [README utama](README.md) dan [katalog Inggris](shared/EN.md). Tambahkan kartu dengan tautan `l99-<nama>/index.html` di [halaman utama](index.html). Kartu menggunakan kelas `card` dan berada dalam `nav.grid`.
-5. Pisahkan aset sumber dari keluaran `build/`. Sertakan checksum serta cara mereproduksi hasil jika tema punya generator. Simpan arsip vendor, hasil build, cadangan dan log perangkat di luar Git.
+1. Describe the design, supported languages, controls, limitations and test results in the theme README. Link back to `../README.md`.
+2. Include previews for the home screen, folded panel, timer and full-screen animation. Match the case of every filename in your links.
+3. For the R2 layout, start with the [Frostline page](l99-frostline/index.html) for a single-language preview or the [Blackhat page](l99-blackhat/index.html) for two languages. Set `data-home` and `data-scene` to the corresponding PNG names without extensions.
+4. Add your theme and an animated preview to the [main README](README.md). Add a link to the [quick start](shared/EN.md) and a card to the [gallery](index.html). Inside `nav.grid`, use an anchor with the `card` class and the path `l99-<name>/index.html`.
+5. Keep generated packages in the theme's ignored `build/` folder. Document your build inputs and reference checksums. Keep vendor firmware, device backups and USB logs out of Git.
 
-## Format pratinjau R2
+## R2 preview assets
 
-| Aset PNG | Ukuran | Isi |
+| PNG asset | Dimensions | Layout |
 | --- | --- | --- |
-| Beranda dan `Timer.png` | 320 × 480 | Layar dasar dan menu jeda |
-| `Digits.png` | 110 × 17 | Angka 0–9 berjajar, masing-masing 11 × 17 |
-| `Strips.png` | 320 × 5952 | 48 frame vertikal, terdiri dari 8 lipat, 32 terlipat, 8 buka |
-| Adegan layar penuh | 320 × 15360 | 32 frame vertikal berukuran 320 × 480 |
+| Home screen and `Timer.png` | 320 × 480 | Base screen and delay menu |
+| `Digits.png` | 110 × 17 | Digits 0–9 in a horizontal row, 11 × 17 each |
+| `Strips.png` | 320 × 5952 | 48 frames stacked vertically, with 8 folding, 32 folded and 8 expanding |
+| Full-screen scene | 320 × 15360 | 32 frames stacked vertically, 320 × 480 each |
 
-Untuk dua bahasa, sertakan `Home-EN`, `Home-ZH`, `Menu-EN`, `Menu-ZH`, `Language-EN`, dan `Language-ZH` dalam format PNG. [Pemutar](shared/player.js) menggunakan tombol bahasa pada halaman tema untuk menentukan aset tambahan.
+For two languages, include `Home-EN.png`, `Home-ZH.png`, `Menu-EN.png`, `Menu-ZH.png`, `Language-EN.png` and `Language-ZH.png`. The [player](shared/player.js) reads the language buttons on each theme page to determine which assets to load. Keep gallery navigation and simulator controls in English. Preserve the language of in-device graphics.
 
-## Pemeriksaan sebelum publikasi
+## Test before submitting
 
-Jalankan dari akar repositori dalam lingkungan Python 3.12 yang aktif.
+Run these commands from the repository root in an active Python 3.12 virtual environment.
 
-```powershell
+```sh
 python -m pip install -r requirements.txt -r requirements-browser.txt
 python -m playwright install chromium
 python -B -m unittest discover -s l99-blackhat/tests -v
@@ -47,6 +47,6 @@ git status --short
 git diff --cached --check
 ```
 
-[Uji browser](shared/browser_smoke.py) menemukan semua folder `l99-*`, membuka kartu masing-masing, dan memeriksa navigasi, timer serta transisi panel. Jika tema memakai kontrol berbeda, tambahkan pengujian yang sesuai. Catat uji fisik secara terpisah dari pengujian data dan simulasi.
+The [browser test](shared/browser_smoke.py) discovers top-level `l99-*` folders, opens each card and checks navigation, English control labels, timer presets, transitions and responsive layouts. Add tests for any controls specific to your theme.
 
-Periksa [aturan Git](.gitignore) dan hak distribusi aset sebelum berbagi. Hindari data pribadi, ZIP firmware dan updater di repositori, termasuk riwayat commit.
+Report device observations separately from offline checks. For visual changes, include updated previews for each supported language. Check the [ignore rules](.gitignore) and your rights to share any third-party assets. Do not submit personal details, device identifiers, firmware archives or updater executables, including in commit history.

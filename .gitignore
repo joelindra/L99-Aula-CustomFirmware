@@ -1,9 +1,9 @@
-# Masukan pribadi dan paket lokal. Hanya panduan masukan masuk Git.
+# Private inputs and local packages. Track only the input guide.
 **/inputs/*
 !**/inputs/README.md
 releases/
 
-# Keluaran generator, paket sementara dan salinan updater
+# Generated packages, temporary files and updater binaries
 build/
 dist/
 *.exe
@@ -26,7 +26,7 @@ dist/
 *.part
 *.crdownload
 
-# Cadangan, profil pengguna, log dan rekaman sesi USB
+# Backups, user profiles, logs and USB captures
 backup/
 backups/
 private/
@@ -46,9 +46,10 @@ captures/
 *.sqlite*
 *.db
 L99-*-status.txt
+usb-results*.json
 hasil-usb*.json
 
-# Kredensial dan pengaturan lokal
+# Credentials and local settings
 .env
 .env.*
 !.env.example
@@ -57,7 +58,7 @@ hasil-usb*.json
 *.pfx
 *.p12
 
-# Python dan alat pengembangan
+# Python and development tools
 __pycache__/
 *.py[cod]
 *.pyd
@@ -74,7 +75,7 @@ env/
 .coverage.*
 htmlcov/
 
-# Editor dan sistem operasi
+# Editor and operating system files
 .idea/
 .vscode/
 .vs/
@@ -86,7 +87,7 @@ Desktop.ini
 .DS_Store
 ~$*
 
-# Ekspor perangkat dan artefak pengujian
+# Device exports and test artifacts
 *.bin.*
 *.hex.*
 *.uf2
