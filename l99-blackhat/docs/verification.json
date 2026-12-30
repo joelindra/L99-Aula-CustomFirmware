@@ -1,0 +1,75 @@
+{
+  "package": "Frostline-L99-Blackhat-R2-LAB",
+  "exe_sha256": "221a7c5ddb4473cc46995b46cfd55553ff2ff45bdb697e6c53f126811fcc57ef",
+  "source_sha256": "8d52849afefeadf3a5d28a5e226f2c7a372a9376e1286f35c286d9b820d1ae84",
+  "reference_sha256": "fcbb47abe8ec3ba72cf5ae4f7271e3a354f781dad6c9d57a5e995b91cc924716",
+  "test": "offline only",
+  "physical_test": false,
+  "frame_counts": [
+    76,
+    8,
+    50,
+    2,
+    8,
+    32,
+    8,
+    32
+  ],
+  "timer_seconds": [
+    0,
+    5,
+    10,
+    15,
+    30,
+    60,
+    120,
+    300
+  ],
+  "banks": [
+    {
+      "number": 1,
+      "locales": [
+        "EN",
+        "ZH"
+      ],
+      "assets_per_language": 357,
+      "unique_slots_with_backdrops": 501,
+      "free_before_pages": 1093594,
+      "crc32": "0926d405"
+    },
+    {
+      "number": 2,
+      "locales": [
+        "ZH",
+        "EN"
+      ],
+      "assets_per_language": 357,
+      "unique_slots_with_backdrops": 501,
+      "free_before_pages": 1093594,
+      "crc32": "2a57993f"
+    },
+    {
+      "number": 3,
+      "locales": [
+        "ZH",
+        "EN"
+      ],
+      "assets_per_language": 357,
+      "unique_slots_with_backdrops": 501,
+      "free_before_pages": 1093594,
+      "crc32": "2a57993f"
+    },
+    {
+      "number": 4,
+      "locales": [
+        "ZH",
+        "EN"
+      ],
+      "assets_per_language": 357,
+      "unique_slots_with_backdrops": 501,
+      "free_before_pages": 1093594,
+      "crc32": "2a57993f"
+    }
+  ],
+  "zip_sha256": "cd689514c9ee40a4c847c8cf8bfa9b361c97ebe3d1f97272b1942775fce31b93"
+}

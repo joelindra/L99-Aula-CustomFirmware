@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pilih dan coba tema layar AULA L99 tanpa menghubungkan keyboard.">
+<title>AULA L99 · Koleksi tema</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2a3440;--soft:#a9b5c4;--mono:Consolas,"Courier New",monospace}
+body{margin:0;font:16px/1.55 "Segoe UI",sans-serif;color:#f3f7fc;background:#090e15}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,footer,.kicker,.enter,.brand,.right{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:650;letter-spacing:-.3px}
+.brand svg{width:38px;color:#c7e4fb}
+.right,.kicker,.serial,footer{font:13px/1.5 var(--mono);color:var(--soft)}
+.right:before{content:"";width:7px;height:7px;border-radius:50%;background:#62efa7}
+.intro{padding:clamp(32px,5vw,66px) 0 34px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.055em;font-weight:650;line-height:1.1}
+.intro p{color:var(--soft);margin-top:12px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:24px}
+.card{--ink:#56fba5;--glow:#0a3b32;color:inherit;text-decoration:none;background:#101721;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
+.ice{--ink:#8bddff;--glow:#1a366e}
+.card:hover,.card:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.stage{isolation:isolate;position:relative;padding:32px 10px;display:flex;align-items:center;justify-content:center;gap:4%;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 55%,var(--glow),#0b111b 101%)}
+.stage:before{position:absolute;inset:0;content:"";z-index:-1;background-image:radial-gradient(#c1dcff2b 1px,transparent 1px);background-size:14px 14px}
+.stage img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px}
+.stage picture{width:38%;padding:7px;border-radius:15px;background:#06090e;border:1px solid #465667;box-shadow:0 8px 0 #04070a,0 14px 21px #0008}
+.stage picture:last-child{width:33%;transform:translateY(5px)}
+.body{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:24px 28px}
+.kicker{color:var(--ink);font-weight:bold;letter-spacing:1px}
+.kicker span{display:flex;align-items:center;gap:5px}
+i{width:13px;height:13px;border-radius:3px;background:var(--color)}
+h2{font-size:36px;font-weight:650;line-height:1.2;letter-spacing:-1px;margin:10px 0}
+.body p{color:var(--soft);flex:1}
+.enter{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);font-weight:600}
+.enter span{font:22px/1 var(--mono)}
+footer{padding:24px 0 35px;flex-wrap:wrap;gap:6px}
+@media(max-width:520px){.right{font-size:11px;gap:6px}.body{padding:20px}.brand{font-size:14px;gap:8px}.stage picture{width:47%}.stage picture:last-child{width:40%}.grid{gap:20px}.intro p{font-size:15px}.kicker{font-size:11px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="1" y="2" width="38" height="22" rx="4"/>
+      <path d="M6 8h3m2 0h3m2 0h3m2 0h3M6 13h3m2 0h3m2 0h3m2 0h3M6 18h3m2 0h13"/>
+      <rect x="28" y="7" width="6" height="12" rx="1" fill="currentColor"/>
+    </svg>
+    AULA L99
+  </div>
+  <div class="right">Simulasi lokal</div>
+</header>
+<main>
+  <section class="intro">
+    <h1>Koleksi tema</h1>
+    <p>Pilih tema untuk mencoba panel lipat, mengatur timer, dan melihat animasi layar penuh.</p>
+  </section>
+  <nav class="grid" aria-label="Pilih tema">
+    <a class="card" href="l99-blackhat/index.html">
+      <div class="stage">
+        <picture>
+          <source media="(prefers-reduced-motion:reduce)" srcset="l99-blackhat/previews/Home-EN.png">
+          <img src="l99-blackhat/previews/Panel-EN.gif" width="320" height="480" alt="Panel Blackhat">
+        </picture>
+        <picture>
+          <source media="(prefers-reduced-motion:reduce)" srcset="l99-blackhat/previews/Folded-ZH.png">
+          <img src="l99-blackhat/previews/Blackhat.gif" width="320" height="480" alt="Kota malam">
+        </picture>
+      </div>
+      <div class="body">
+        <div class="kicker">01 / NEON<span aria-hidden="true"><i style="--color:#48ffa0"></i><i style="--color:#af9aff"></i><i style="--color:#ffae55"></i></span></div>
+        <h2>Blackhat</h2>
+        <p>Hijau fosfor dan ungu di atas hitam. Hujan kode, lampu kota, dan sosok bertopi di depan layar.</p>
+        <div class="enter">Coba Blackhat <span aria-hidden="true">→</span></div>
+      </div>
+    </a>
+    <a class="card ice" href="l99-frostline/index.html">
+      <div class="stage">
+        <picture>
+          <source media="(prefers-reduced-motion:reduce)" srcset="l99-frostline/previews/Terbuka.png">
+          <img src="l99-frostline/previews/Panel.gif" width="320" height="480" alt="Panel Frostline">
+        </picture>
+        <picture>
+          <source media="(prefers-reduced-motion:reduce)" srcset="l99-frostline/previews/Terlipat.png">
+          <img src="l99-frostline/previews/Danau.gif" width="320" height="480" alt="Danau Anonre">
+        </picture>
+      </div>
+      <div class="body">
+        <div class="kicker">02 / BIRU ES<span aria-hidden="true"><i style="--color:#8bddff"></i><i style="--color:#4375ef"></i><i style="--color:#edfbff"></i></span></div>
+        <h2>Frostline</h2>
+        <p>Biru es dan putih di atas biru tua. Panel pegunungan, kucing pixel, dan pantulan cahaya di danau.</p>
+        <div class="enter">Coba Frostline <span aria-hidden="true">→</span></div>
+      </div>
+    </a>
+  </nav>
+</main>
+<footer><span>320 × 480 · R2 LAB</span><span>Pratinjau ini tidak mengakses keyboard.</span></footer>
+</body>
+</html>
